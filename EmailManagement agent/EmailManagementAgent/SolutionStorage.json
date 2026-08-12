@@ -1,0 +1,13 @@
+{
+  "SolutionId": "1845bcc0-63b8-4f4d-30a5-08def391ee40",
+  "Projects": [
+    {
+      "ProjectId": "b0cde062-e9c2-4a3d-9f19-1cb6b7ad6bf8",
+      "ProjectRelativePath": "RPA Workflow/project.uiproj"
+    },
+    {
+      "ProjectId": "c48f58e5-a9a9-44f9-a4cb-dd183b505eec",
+      "ProjectRelativePath": "Agent/project.uiproj"
+    }
+  ]
+}

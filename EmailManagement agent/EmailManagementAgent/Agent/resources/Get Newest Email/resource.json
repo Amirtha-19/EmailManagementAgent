@@ -1,0 +1,395 @@
+{
+  "$resourceType": "tool",
+  "name": "Get Newest Email",
+  "description": "Fetch newest email from the list of emails in specified folder",
+  "location": "external",
+  "type": "integration",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "unreadOnly": {
+        "type": "boolean",
+        "title": "Unread only",
+        "description": "Indicate whether to include only unread emails"
+      },
+      "importantOnly": {
+        "type": "boolean",
+        "title": "Important only",
+        "description": "Indicates whether to consider only important emails"
+      },
+      "emailFolder": {
+        "type": "string",
+        "title": "Email folder or label",
+        "description": "The folder or label from where to get email messages",
+        "enum": [
+          "inbox"
+        ]
+      },
+      "additionalFilter": {
+        "type": "string",
+        "title": "Additional filter",
+        "description": "Additional filter for query"
+      },
+      "withAttachmentOnly": {
+        "type": "boolean",
+        "title": "With attachment only",
+        "description": "Indicates whether to include only emails with attachment"
+      },
+      "markAsRead": {
+        "type": "boolean",
+        "title": "Mark as read",
+        "description": "Indicates whether to mark the retrieve email as read"
+      },
+      "starredOnly": {
+        "type": "boolean",
+        "title": "StarredOnly",
+        "description": "Indicates whether to consider only starred emails"
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "emailFolder"
+    ]
+  },
+  "outputSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "Attachments[*]": {
+        "title": "Attachments",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/Attachments[*]"
+        }
+      },
+      "Categories[*]": {
+        "title": "Categories",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/Categories[*]"
+        }
+      },
+      "HasAttachments": {
+        "title": "Has attachments",
+        "type": "boolean",
+        "description": "Indicates whether the email contains any attachments."
+      },
+      "To[*]": {
+        "title": "To",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/To[*]"
+        }
+      },
+      "From": {
+        "title": "From",
+        "$ref": "#/definitions/From"
+      },
+      "Subject": {
+        "title": "Email subject line",
+        "type": "string",
+        "description": "The subject line of the email message."
+      },
+      "ParentFolders[*]": {
+        "title": "Parent folders",
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/ParentFolders[*]"
+        }
+      },
+      "Importance": {
+        "title": "Email importance level",
+        "type": "string",
+        "description": "Indicates the priority or significance of the email."
+      },
+      "Type": {
+        "title": "Email type",
+        "type": "string",
+        "description": "Specifies the category or format of the email."
+      },
+      "ThreadID": {
+        "title": "Email thread ID",
+        "type": "string",
+        "description": "A unique identifier for the email thread."
+      },
+      "ID": {
+        "title": "Email ID",
+        "type": "string",
+        "description": "The unique identifier for the email."
+      },
+      "Body": {
+        "title": "Email body",
+        "type": "string",
+        "description": "The main content of the email message."
+      }
+    },
+    "definitions": {
+      "Attachments[*]": {
+        "type": "object",
+        "properties": {
+          "MIMEType": {
+            "title": "Attachment mime type",
+            "type": "string",
+            "description": "Specifies the MIME type of each attachment in the email."
+          },
+          "ID": {
+            "title": "Attachment identifier",
+            "type": "string",
+            "description": "Unique identifier for each attachment in the email."
+          },
+          "Name": {
+            "title": "Attachment file name",
+            "type": "string",
+            "description": "The name of the file attached to the email."
+          },
+          "Size": {
+            "title": "Attachment size",
+            "type": "integer",
+            "description": "The size of each attachment in the email."
+          }
+        }
+      },
+      "Categories[*]": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "title": "Category ID",
+            "type": "string",
+            "description": "Identifies the category ID assigned to the email."
+          },
+          "Name": {
+            "title": "Email category name",
+            "type": "string",
+            "description": "The category assigned to the email for organization."
+          }
+        }
+      },
+      "To[*]": {
+        "type": "object",
+        "properties": {
+          "Email": {
+            "title": "Recipient email address",
+            "type": "string",
+            "description": "Lists the email addresses of all recipients."
+          },
+          "Name": {
+            "title": "Recipient name",
+            "type": "string",
+            "description": "The name of the person or entity receiving the email."
+          }
+        }
+      },
+      "From": {
+        "type": "object",
+        "properties": {
+          "Email": {
+            "title": "Sender's email address",
+            "type": "string",
+            "description": "Email address of the person who sent the message."
+          },
+          "Name": {
+            "title": "Sender's name",
+            "type": "string",
+            "description": "The name of the person or entity who sent the email."
+          }
+        }
+      },
+      "ParentFolders[*]": {
+        "type": "object",
+        "properties": {
+          "ID": {
+            "title": "Parent folder identifier",
+            "type": "string",
+            "description": "Unique identifier for the parent folder containing the email."
+          },
+          "Name": {
+            "title": "Parent folder name",
+            "type": "string",
+            "description": "The name of the parent folder containing the email."
+          }
+        }
+      }
+    }
+  },
+  "settings": {},
+  "properties": {
+    "toolPath": "/GetNewestEmail",
+    "objectName": "GetNewestEmail",
+    "toolDisplayName": "Get Newest Email",
+    "toolDescription": "Fetch newest email from the list of emails in specified folder",
+    "method": "GETBYID",
+    "connection": {
+      "id": "cbdba638-6965-4f0d-8ee3-0e54042237ee",
+      "name": "weblyticsteam@gmail.com",
+      "elementInstanceId": 0,
+      "apiBaseUri": "",
+      "state": "enabled",
+      "isDefault": false,
+      "connector": {
+        "key": "uipath-google-gmail",
+        "name": "Gmail",
+        "image": "https://cloud.uipath.com/elements_/scaleunit_/17d5b0e1-f66c-4b4d-b4aa-620d35a563cf/v3/element/elements/uipath-google-gmail/image",
+        "enabled": true
+      },
+      "folder": {
+        "key": "873bc817-fa1b-4608-95dd-85917c01fef0",
+        "path": "5d0bfef3-f9c1-42cb-920c-8215de233d6b.873bc817-fa1b-4608-95dd-85917c01fef0"
+      },
+      "solutionProperties": {
+        "resourceKey": "cbdba638-6965-4f0d-8ee3-0e54042237ee"
+      }
+    },
+    "parameters": [
+      {
+        "name": "emailFolder",
+        "displayName": "Email folder or label",
+        "type": "string",
+        "fieldLocation": "query",
+        "value": "inbox",
+        "description": "The folder or label from where to get email messages",
+        "componentType": "FolderPicker",
+        "position": "primary",
+        "sortOrder": 1,
+        "required": true,
+        "fieldVariant": "static",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": true,
+        "dynamicBehavior": [],
+        "reference": {
+          "objectName": "folder",
+          "lookupNames": [
+            "displayName"
+          ],
+          "lookupValue": "referenceID",
+          "path": "/folder",
+          "childPath": "/folder?parentReference={name}",
+          "hydration": {
+            "url": "/folder/{id}",
+            "method": "GETBYID"
+          }
+        },
+        "displayValue": "Inbox"
+      },
+      {
+        "name": "additionalFilter",
+        "displayName": "Additional filter",
+        "type": "string",
+        "fieldLocation": "query",
+        "value": "{{prompt}}",
+        "description": "",
+        "position": "primary",
+        "sortOrder": 2,
+        "required": false,
+        "fieldVariant": "dynamic",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "unreadOnly",
+        "displayName": "Unread only",
+        "type": "boolean",
+        "fieldLocation": "query",
+        "value": false,
+        "description": "Indicate whether to include only unread emails",
+        "position": "secondary",
+        "sortOrder": 3,
+        "required": false,
+        "fieldVariant": "static",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "withAttachmentOnly",
+        "displayName": "With attachment only",
+        "type": "boolean",
+        "fieldLocation": "query",
+        "value": "{{prompt}}",
+        "description": "Indicates whether to include only emails with attachment",
+        "position": "secondary",
+        "sortOrder": 4,
+        "required": false,
+        "fieldVariant": "dynamic",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "importantOnly",
+        "displayName": "Important only",
+        "type": "boolean",
+        "fieldLocation": "query",
+        "value": "{{prompt}}",
+        "description": "Indicates whether to consider only important emails",
+        "position": "secondary",
+        "sortOrder": 5,
+        "required": false,
+        "fieldVariant": "dynamic",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "starredOnly",
+        "displayName": "StarredOnly",
+        "type": "boolean",
+        "fieldLocation": "query",
+        "value": "{{prompt}}",
+        "description": "Indicates whether to consider only starred emails",
+        "position": "secondary",
+        "sortOrder": 6,
+        "required": false,
+        "fieldVariant": "dynamic",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      },
+      {
+        "name": "markAsRead",
+        "displayName": "Mark as read",
+        "type": "boolean",
+        "fieldLocation": "query",
+        "value": "{{prompt}}",
+        "description": "Indicates whether to mark the retrieve email as read",
+        "position": "secondary",
+        "sortOrder": 7,
+        "required": false,
+        "fieldVariant": "dynamic",
+        "dynamic": true,
+        "isCascading": false,
+        "enumValues": null,
+        "loadReferenceOptionsByDefault": null,
+        "dynamicBehavior": [],
+        "reference": null
+      }
+    ],
+    "bodyStructure": {
+      "contentType": "json"
+    }
+  },
+  "guardrail": {
+    "policies": []
+  },
+  "iconUrl": "https://cloud.uipath.com/elements_/scaleunit_/17d5b0e1-f66c-4b4d-b4aa-620d35a563cf/v3/element/elements/uipath-google-gmail/image",
+  "id": "4de0a30e-392f-4dbc-8b41-95e5673f94da",
+  "isPreview": true,
+  "isEnabled": true
+}

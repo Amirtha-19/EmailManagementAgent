@@ -1,0 +1,36 @@
+{
+  "fileName": "evaluation-set-default.json",
+  "id": "59ccb0f8-6cb8-4446-90fc-fb66587c36e7",
+  "name": "Default Evaluation Set",
+  "batchSize": 10,
+  "timeoutMinutes": 20,
+  "evaluatorRefs": [
+    "1a471f53-61e8-4278-86eb-d4771ab442c2"
+  ],
+  "evaluations": [
+    {
+      "id": "7cfe8956-e1fd-4c95-a621-cddc6b12c618",
+      "name": "Debug Run 10/08/2026, 23:16:49",
+      "inputs": {},
+      "expectedOutput": {
+        "content": "**Email Analysis**\n\n- **Sender:** customer@example.com\n- **Subject:** Order not received\n- **Purpose:** Request an update on an undelivered order.\n- **Classification:** Inquiry\n- **Main issue:** The customer placed an order 10 days ago and has not received the product. They want the order status and expected delivery date.\n- **Priority:** High\n- **Summary:** The customer reports a delivery delay and asks when their order will arrive.\n- **Recommended action:** Locate the order using the customer’s order details, verify its fulfillment and shipping status, investigate any delay or delivery exception, and reply with the current status and a confirmed or estimated delivery date. Request the order number if it is not available."
+      },
+      "expectedAgentBehavior": "",
+      "simulationInstructions": "",
+      "simulateInput": false,
+      "inputGenerationInstructions": "",
+      "simulateTools": false,
+      "evalSetId": "59ccb0f8-6cb8-4446-90fc-fb66587c36e7",
+      "createdAt": "2026-08-10T17:46:49.962Z",
+      "updatedAt": "2026-08-10T17:46:49.962Z",
+      "source": "firstSuccessfulRun"
+    }
+  ],
+  "modelSettings": [],
+  "agentMemoryEnabled": false,
+  "agentMemorySettings": [],
+  "lineByLineEvaluation": false,
+  "createdAt": "2026-08-10T17:40:06.023Z",
+  "updatedAt": "2026-08-10T17:46:49.962Z",
+  "category": 1
+}

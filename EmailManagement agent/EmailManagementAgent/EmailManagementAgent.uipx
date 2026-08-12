@@ -1,0 +1,18 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.04.0",
+  "SolutionId": "1845bcc0-63b8-4f4d-30a5-08def391ee40",
+  "Projects": [
+    {
+      "Type": "Process",
+      "ProjectRelativePath": "RPA Workflow/project.uiproj",
+      "Id": "f7e35df6-7dc4-4963-b12a-41e7996237a0"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "Agent/project.uiproj",
+      "Id": "d012c9db-8eee-4def-9b94-a3b46300e39f"
+    }
+  ],
+  "AutomationHubIdeaUrl": null
+}

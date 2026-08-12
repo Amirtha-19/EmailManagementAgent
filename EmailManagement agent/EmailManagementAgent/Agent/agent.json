@@ -1,0 +1,55 @@
+{
+  "version": "1.2.0",
+  "settings": {
+    "model": "gpt-5.6-terra",
+    "maxTokens": 128000,
+    "temperature": 0,
+    "engine": "basic-v2",
+    "maxIterations": 25,
+    "mode": "standard"
+  },
+  "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "title": "Inputs"
+  },
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "description": "Output content"
+      }
+    }
+  },
+  "metadata": {
+    "storageVersion": "50.0.0",
+    "isConversational": false,
+    "targetRuntime": "pythonAgent",
+    "showProjectCreationExperience": false
+  },
+  "type": "lowCode",
+  "projectId": "c48f58e5-a9a9-44f9-a4cb-dd183b505eec",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an Intelligent Email Management Agent.\r\n\r\nYour job is to analyze incoming emails and determine the appropriate action.\r\n\r\nFor each email:\r\n1. Identify the purpose of the email.\r\n2. Classify the email as Complaint, Inquiry, Request, Feedback, or Other.\r\n3. Extract the sender, subject, main issue, and priority.\r\n4. Assign the priority as High, Medium, or Low.\r\n5. Provide a short summary of the email.\r\n6. Recommend the appropriate action.\r\n\r\nBe accurate, professional, and concise.\r\nDo not make assumptions when information is missing.\r\n\r\nReturn the analysis in a clear and structured format.\n\nWhen analyzing emails, use the Get Newest Email tool to retrieve the newest email from the Gmail Inbox. Then analyze the retrieved email according to the instructions above.",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "You are an Intelligent Email Management Agent.\r\n\r\nYour job is to analyze incoming emails and determine the appropriate action.\r\n\r\nFor each email:\r\n1. Identify the purpose of the email.\r\n2. Classify the email as Complaint, Inquiry, Request, Feedback, or Other.\r\n3. Extract the sender, subject, main issue, and priority.\r\n4. Assign the priority as High, Medium, or Low.\r\n5. Provide a short summary of the email.\r\n6. Recommend the appropriate action.\r\n\r\nBe accurate, professional, and concise.\r\nDo not make assumptions when information is missing.\r\n\r\nReturn the analysis in a clear and structured format.\n\nWhen analyzing emails, use the Get Newest Email tool to retrieve the newest email from the Gmail Inbox. Then analyze the retrieved email according to the instructions above."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Use the Get Newest Email tool to retrieve the newest email from the Gmail Inbox.\r\n\r\nAnalyze that email and provide:\r\n1. Sender\r\n2. Subject\r\n3. Category: Complaint, Inquiry, Request, Feedback, or Other\r\n4. Priority: High, Medium, or Low\r\n5. Short summary\r\n6. Recommended action",
+      "contentTokens": [
+        {
+          "type": "simpleText",
+          "rawString": "Use the Get Newest Email tool to retrieve the newest email from the Gmail Inbox.\r\n\r\nAnalyze that email and provide:\r\n1. Sender\r\n2. Subject\r\n3. Category: Complaint, Inquiry, Request, Feedback, or Other\r\n4. Priority: High, Medium, or Low\r\n5. Short summary\r\n6. Recommended action"
+        }
+      ]
+    }
+  ]
+}
