@@ -1,0 +1,40 @@
+# 🤖 AI-Powered Gmail Email Management Agent
+
+An AI-powered email management agent built using **UiPath** that retrieves incoming Gmail messages, analyzes their content, classifies them, determines their priority, summarizes the email, and recommends an appropriate action.
+
+## 📌 Project Overview
+
+Managing a large number of emails manually can be time-consuming. Important emails can easily be overlooked when an inbox contains a mixture of complaints, requests, inquiries, feedback, and other messages.
+
+This project uses **UiPath Agent** and **Gmail integration** to automate the initial analysis of incoming emails.
+
+The Agent reads the latest email and provides structured insights to help the user quickly understand what the email is about and what action may be required.
+
+## 🎯 Objectives
+
+- Retrieve the newest email from Gmail.
+- Understand the purpose of the email.
+- Classify the email into an appropriate category.
+- Determine the priority level.
+- Identify important email information.
+- Generate a short summary.
+- Recommend an appropriate action.
+
+## ⚙️ How It Works
+
+```text
+Gmail Inbox
+     ↓
+Get Newest Email
+     ↓
+AI Email Management Agent
+     ↓
+Analyze Email Content
+     ↓
+Classify Email
+     ↓
+Determine Priority
+     ↓
+Generate Summary
+     ↓
+Recommend Action
